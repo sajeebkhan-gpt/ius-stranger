@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a2a6b"/>
+      <stop offset=".52" stop-color="#1877f2"/>
+      <stop offset="1" stop-color="#42a5f5"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".28"/>
+      <stop offset=".55" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="118" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="118" fill="url(#shine)"/>
+  <circle cx="428" cy="78" r="92" fill="#a8d8ff" opacity=".28"/>
+  <circle cx="52" cy="452" r="104" fill="#5b8cff" opacity=".22"/>
+  <!-- chat bubble -->
+  <path d="M118 132h276a34 34 0 0 1 34 34v176a34 34 0 0 1-34 34H238l-92 76v-76h-28a34 34 0 0 1-34-34V166a34 34 0 0 1 34-34z" fill="#fff7f2"/>
+  <!-- graduation cap inside bubble -->
+  <g transform="rotate(-7 256 238)">
+    <polygon points="256,168 378,222 256,276 134,222" fill="#0a2a6b"/>
+    <path d="M188 248v52c0 30 136 30 136 0v-52l-68 30z" fill="#0d47a1"/>
+    <line x1="378" y1="222" x2="378" y2="292" stroke="#42a5f5" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="378" cy="306" r="17" fill="#a8d8ff"/>
+  </g>
+  <!-- anonymous dots -->
+  <circle cx="206" cy="338" r="13" fill="#42a5f5"/>
+  <circle cx="256" cy="338" r="13" fill="#1877f2"/>
+  <circle cx="306" cy="338" r="13" fill="#42a5f5"/>
+  <!-- sparkle -->
+  <path d="M416 118l9 24 24 9-24 9-9 24-9-24-24-9 24-9z" fill="#e3f2fd"/>
+</svg>
