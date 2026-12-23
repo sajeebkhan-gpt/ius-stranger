@@ -10,19 +10,17 @@
 <meta property="og:image" content="/icon.png">
 <link rel="icon" href="/icon.svg">
 <style>
-  :root{--bg:#18191a;--panel:#242526;--panel2:#3a3b3c;--line:#3e4042;--text:#e4e6eb;
-    --muted:#b0b3b8;--blue:#1877f2;--blue2:#2d88ff;--sky:#8abfff;--green:#2ee59d;--red:#ff8fa3}
+  :root{--bg:#0d0c12;--panel:#1b1826;--panel2:#262136;--line:#2b2638;--text:#f5f2ff;
+    --muted:#aaa3bd;--blue:#b79cff;--blue2:#cdb8ff;--sky:#c4a8ff;--green:#2ee59d;--red:#ff8fa3}
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);
     min-height:100dvh;display:flex;justify-content:center;background:
-    radial-gradient(950px 540px at 88% -12%,rgba(24,119,242,.38),transparent 60%),
-    radial-gradient(850px 650px at -15% 112%,rgba(10,60,160,.45),transparent 62%),var(--bg)}
+    var(--bg)}
   body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
-    background-image:radial-gradient(rgba(138,191,255,.13) 1px,transparent 1.4px);background-size:26px 26px}
-  .app{width:100%;max-width:480px;min-height:100dvh;display:flex;flex-direction:column;position:relative;
-    background:rgba(24,25,26,.45)}
-  @media(min-width:560px){.app{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
-  header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 8px}
+    background-image:radial-gradient(rgba(183,156,255,.10) 1px,transparent 1.4px);background-size:26px 26px}
+  .app{width:100%;max-width:none;min-height:100dvh;display:flex;flex-direction:column;position:relative;background:transparent}
+  
+  header{display:flex;align-items:center;justify-content:space-between;padding:16px 48px;border-bottom:1px solid var(--line)}
   .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
   .logo img{width:42px;height:42px;border-radius:13px;box-shadow:0 10px 28px rgba(24,119,242,.45)}
   .logo small{display:block;font-weight:600;color:var(--sky);font-size:11px;letter-spacing:1.6px}
@@ -30,12 +28,12 @@
     padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,229,157,.5)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
-  main{flex:1;display:flex;flex-direction:column;padding:6px 22px 26px}
+  main{flex:1;display:flex;flex-direction:column;padding:0} #searching,#chat{width:100%;max-width:820px;margin:0 auto;padding:24px 28px 28px}
   .screen{display:none;flex-direction:column;flex:1;animation:fade .35s ease}
   .screen.active{display:flex}
   @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   h1{font-size:48px;line-height:1.05;margin:34px 0 12px;letter-spacing:-.5px}
-  h1 .grad{background:linear-gradient(92deg,#8abfff,#1877f2 60%,#42a5f5);
+  h1 .grad{background:linear-gradient(92deg,#b79cff,#e3a7ff 60%,#ffb1d9);
     -webkit-background-clip:text;background-clip:text;color:transparent}
   .sub{color:var(--muted);font-size:17px;line-height:1.5;margin-bottom:8px}
   .label{font-size:12px;font-weight:800;letter-spacing:1.6px;color:var(--muted);margin:22px 0 10px}
@@ -44,8 +42,8 @@
   .chip{border:1px solid var(--line);background:var(--panel);color:var(--text);
     padding:12px 16px;border-radius:999px;font-size:15px;font-weight:650;cursor:pointer;transition:.15s}
   .chip:active{transform:scale(.96)}
-  .chip.sel{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border-color:transparent;
-    box-shadow:0 8px 22px rgba(24,119,242,.4)}
+  .chip.sel{background:#c4a8ff;color:#211638;border-color:transparent;
+    box-shadow:none}
   .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:14px;
     background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:15px 16px;margin-top:22px;opacity:.75}
   .toggle-row b{font-size:15px}.toggle-row p{color:var(--muted);font-size:13px;margin-top:3px;line-height:1.4}
@@ -53,13 +51,11 @@
     border:1px solid var(--line);padding:6px 10px;border-radius:999px}
   .setup{display:none;margin-top:18px;background:rgba(255,193,7,.12);border:1px solid rgba(255,193,7,.5);
     color:#ffe082;border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.5}
-  .cta{width:100%;padding:19px;border:none;border-radius:18px;font-size:19px;font-weight:800;color:#fff;
+  .cta{width:100%;padding:19px;border:none;border-radius:13px;font-size:18px;font-weight:850;color:#211638;
     cursor:pointer;margin-top:26px;position:relative;overflow:hidden;
-    background:linear-gradient(135deg,var(--blue),var(--blue2));box-shadow:0 16px 38px rgba(24,119,242,.42)}
+    background:#c4a8ff;box-shadow:none}
   .cta:disabled{opacity:.38;box-shadow:none;cursor:not-allowed}
-  .cta:not(:disabled)::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;
-    background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
-    transform:skewX(-20deg);animation:shine 2.4s infinite}
+  
   @keyframes shine{0%{left:-70%}55%,100%{left:130%}}
   .fine{color:var(--muted);font-size:12px;line-height:1.55;text-align:center;margin-top:14px}
   .search-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
@@ -129,6 +125,32 @@
     .hbtn{padding:9px 10px;font-size:12.5px} .avatar{width:38px;height:38px}
     .msg{max-width:84%}
   }
+
+  #home{display:none}
+  #home.active{display:grid;grid-template-columns:55% 45%;gap:48px;align-items:center;width:100%;max-width:1440px;margin:0 auto;padding:28px 64px}
+  .badge{display:inline-block;border:1px solid #3d4a7a;background:#1c2033;color:#a9c2ff;border-radius:9px;padding:7px 12px;font-size:12px;letter-spacing:.14em;font-weight:800}
+  #home h1{font-size:72px;margin:24px 0 18px;letter-spacing:-.03em}
+  #home h1 .grad{background:linear-gradient(92deg,#b79cff,#e3a7ff 60%,#ffb1d9);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .visual{position:relative}
+  .visual img{width:100%;aspect-ratio:1;object-fit:cover;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 62%,transparent 78%);mask-image:radial-gradient(circle at 50% 50%,#000 62%,transparent 78%)}
+  .trust b{color:var(--sky)}
+  .helper{color:var(--muted);font-size:14px;margin-top:16px}
+  #home .cta{width:auto;padding:17px 38px;border-radius:13px}
+  #home .fine{text-align:left}
+  footer{display:flex;justify-content:space-between;gap:18px;padding:15px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  @media(max-width:900px){
+    header{padding:14px 20px}
+    #home.active{grid-template-columns:1fr;gap:26px;padding:26px 22px}
+    #home h1{font-size:44px}
+    .visual{order:2}
+    #home .cta{width:100%}
+    footer{flex-direction:column;padding:15px 20px}
+  }
+
+  body.light{--bg:#f7f5ff;--panel:#ffffff;--panel2:#efe9ff;--line:#e3ddf5;--text:#171423;--muted:#5c5570}
+  body.light .badge{background:#efe9ff;color:#6a4fd0;border-color:#ddd0ff}
+  body.light .chip{background:#fff}
+  body.light .chip.sel{background:#b79cff;color:#211638}
 </style>
 </head>
 <body>
@@ -136,13 +158,15 @@
   <header>
     <div class="logo"><img src="/icon.svg" alt="IUS Stranger icon">
       <div>IUS Stranger<small>SAME CAMPUS · BANANI</small></div></div>
-    <div class="online"><span class="dot"></span><span id="onlineCount">—</span>&nbsp;online</div>
+    <div style="display:flex;gap:10px;align-items:center"><button id="themeBtn" class="online" style="cursor:pointer;color:var(--text)">🌙 Dark</button><div class="online"><span class="dot"></span><span id="onlineCount">—</span>&nbsp;online</div></div>
   </header>
 
   <main>
     <section class="screen active" id="home">
-      <h1>Same campus.<br><span class="grad">Different stories.</span></h1>
-      <p class="sub">Chat anonymously with a fellow IUS student. No name, no profile — just talk.</p>
+     <div class="home-copy">
+      <div class="badge">🎓 CAMPUS TEXT CHAT</div>
+      <h1>Same Campus.<br><span class="grad">Different Stories.</span></h1>
+      <p class="sub">Meet someone new from the University of Scholars community.<br>No names. No profiles. Just conversations.</p>
 
       <div class="label">YOUR DEPARTMENT <span>(optional)</span></div>
       <div class="chips" id="deptChips"></div>
@@ -158,9 +182,12 @@
 
       <div class="setup" id="setupBox">⚙️ Launch setup is not finished yet — the chat server still needs to be connected. Please check back soon.</div>
 
+      <p class="helper">Choices are preferences — we’ll find you someone either way.</p>
       <button class="cta" id="startBtn">Start chatting →</button>
-      <p class="fine">By starting, you agree you are 18+ and will be respectful.<br>
-        Anonymous · Text only · Chats are not saved · Independent student project, not affiliated with IUS.</p>
+      <div class="trust"><span><b>◉</b> Anonymous</span><span><b>✓</b> No sign-up</span><span><b>💬</b> Text only</span></div>
+      <p class="fine">By starting, you agree you are 18+ and will be respectful. Chats are not saved.</p>
+     </div>
+     <aside class="visual"><img src="/hero.webp" alt="Floating chat bubbles" id="heroImg"></aside>
     </section>
 
     <section class="screen" id="searching">
@@ -190,6 +217,7 @@
       </div>
     </section>
   </main>
+  <footer><span>18+ · Independent student project, not an official University of Scholars service.</span><span>Safety · Privacy · Report</span></footer>
 </div>
 
 <div class="overlay" id="endModal"><div class="modal">
@@ -201,6 +229,13 @@
   <div class="row"><button id="homeBtn">Back home</button></div>
 </div></div>
 
+<script>
+(function(){var b=document.getElementById('themeBtn'),hi=document.getElementById('heroImg');
+function apply(L){document.body.classList.toggle('light',L);b.textContent=L?'☀️ Light':'🌙 Dark';if(hi)hi.src=L?'/hero-light.webp':'/hero.webp';try{localStorage.setItem('ius-theme',L?'light':'dark')}catch(e){}}
+var saved='dark';try{saved=localStorage.getItem('ius-theme')||'dark'}catch(e){}
+apply(saved==='light');
+b.onclick=function(){apply(!document.body.classList.contains('light'))};})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="/config.js"></script>
 <script src="/app.js"></script>
